@@ -1,0 +1,29 @@
+{
+  "name": "iis-log-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Streaming IIS (W3C) log viewer with analytics, GeoIP mapping, and DDoS/security detection",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm -w shared run build && concurrently -n server,client -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm -w server run dev",
+    "dev:client": "npm -w client run dev",
+    "build": "npm -w shared run build && npm -w server run build && npm -w client run build",
+    "typecheck": "npm -w shared run build && npm -w server run typecheck && npm -w client run typecheck",
+    "start": "npm -w server run start",
+    "gen:sample": "npm -w server run gen:sample",
+    "gen:sites": "npm -w server run gen:sites"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

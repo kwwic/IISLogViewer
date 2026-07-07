@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=\"$HOME/.local/share/fnm/node-versions/v22.22.3/installation/bin:$PATH\"; cd /Users/kwwic/Documents/IISLogViewer2 && exec npm run dev"
+      ],
+      "port": 5173
+    }
+  ]
+}
